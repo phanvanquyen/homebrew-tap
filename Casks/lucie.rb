@@ -2,8 +2,7 @@ cask "lucie" do
   version "1.1.0"
   sha256 "39a3d8fd5844421b16bf8972738f40bc60b485509f48c90c5933e895a79a6413"
 
-  url "https://github.com/phanvanquyen/lucie/releases/download/v#{version}/Lucie-#{version}-universal.dmg",
-      verified: "github.com/phanvanquyen/lucie/"
+  url "https://github.com/phanvanquyen/lucie/releases/download/v#{version}/Lucie-#{version}-universal.dmg"
   name "Lucie"
   desc "Desktop API client with API tests, load tests and a command-line"
   homepage "https://phanvanquyen.github.io/lucie/"
