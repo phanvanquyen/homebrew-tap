@@ -1,11 +1,14 @@
 cask "lucie" do
-  version "1.1.0"
-  sha256 "39a3d8fd5844421b16bf8972738f40bc60b485509f48c90c5933e895a79a6413"
+  version "1.2.0"
+  sha256 "0927ae752915bd6232ee50d122bfbc0babcf259a270e842d7dd4f7437c5dd250"
 
   url "https://github.com/phanvanquyen/lucie/releases/download/v#{version}/Lucie-#{version}-universal.dmg"
   name "Lucie"
   desc "Desktop API client with API tests, load tests and a command-line"
   homepage "https://phanvanquyen.github.io/lucie/"
+
+  # Lucie cập nhật chính nó qua Tauri updater (ADR 0005); brew nhường việc cập nhật cho app.
+  auto_updates true
 
   depends_on macos: :ventura
 
