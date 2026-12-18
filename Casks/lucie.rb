@@ -1,6 +1,6 @@
 cask "lucie" do
-  version "1.2.0"
-  sha256 "0927ae752915bd6232ee50d122bfbc0babcf259a270e842d7dd4f7437c5dd250"
+  version "1.3.0"
+  sha256 "3adf879a7287280f6b6e7b319b7959e2c6957eb49dbe85018828e45e10635b65"
 
   url "https://github.com/phanvanquyen/lucie/releases/download/v#{version}/Lucie-#{version}-universal.dmg"
   name "Lucie"
