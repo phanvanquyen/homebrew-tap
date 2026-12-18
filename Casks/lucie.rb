@@ -16,6 +16,13 @@ cask "lucie" do
   # On macOS the app binary is also the `lucie` CLI (it detects command-line use).
   binary "#{appdir}/Lucie.app/Contents/MacOS/lucie"
 
+  # Lucie is signed ad-hoc, not notarized, so Gatekeeper would block the quarantined app.
+  postflight_steps do
+    run "/usr/bin/xattr",
+        args:         ["-dr", "com.apple.quarantine", "{{appdir}}/Lucie.app"],
+        must_succeed: false
+  end
+
   zap trash: [
     "~/Library/Application Support/com.quyenpv.lucie",
     "~/Library/Caches/com.quyenpv.lucie",
@@ -25,11 +32,12 @@ cask "lucie" do
   ]
 
   caveats <<~EOS
-    Lucie is signed ad-hoc, not notarized by Apple, so macOS quarantines it on
-    download. Clear the quarantine flag once, before the first launch:
+    Lucie is signed ad-hoc, not notarized by Apple. This cask clears the macOS
+    quarantine flag after install, so Lucie opens without a Gatekeeper prompt.
+    If macOS still blocks it, run:
 
       xattr -dr com.apple.quarantine "#{appdir}/Lucie.app"
 
-    Then open Lucie from #{appdir}. The `lucie` command is on your PATH.
+    The `lucie` command is on your PATH.
   EOS
 end
